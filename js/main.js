@@ -256,3 +256,20 @@
     toast(`${b.dataset.apply} selected — finish the form below.`, "check");
   }));
 })();
+
+/* Printed / web menu toggle */
+(function () {
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-view]"); if (!b) return;
+    const wrap = b.closest("[data-views]"); if (!wrap) return;
+    const v = b.dataset.view;
+    wrap.querySelectorAll(".seg [data-view]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.view === v));
+    wrap.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== v));
+    if (b.closest(".seg") === null) wrap.querySelector(`.seg [data-view="${v}"]`).focus();
+  });
+  // Deep links to a category (menu.html#cat-pizza) open the web menu
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  const pane = el && el.closest('[data-pane="web"]');
+  if (pane) pane.closest("[data-views]").querySelector('.seg [data-view="web"]').click();
+})();

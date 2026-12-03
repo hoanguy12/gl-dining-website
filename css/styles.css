@@ -570,3 +570,17 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 .ftr .logo-img{ height:72px; }
 .drawer .logo-img{ height:48px; }
 @media (max-width: 767px){ .logo-img{ height:44px; } }
+
+/* Printed / web menu toggle */
+.menu-views{ display:flex; flex-direction:column; gap:20px; min-width:0; }
+.seg{ display:inline-flex; align-self:flex-start; background:var(--parchment); border:1px solid var(--line); border-radius:999px; padding:4px; gap:4px; }
+.seg button{ min-height:44px; padding:0 20px; border:0; border-radius:999px; background:none; cursor:pointer; font-family:var(--font-label); font-weight:500; font-size:15px; color:var(--ink-muted); }
+.seg button[aria-pressed="true"]{ background:var(--forest); color:#fff; }
+.printed-menu{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+.printed-menu a{ display:block; background:#fff; border:1px solid var(--line); border-radius:var(--radius-md); box-shadow:var(--shadow-2); padding:12px; cursor:zoom-in; max-width:100%; }
+.printed-menu img{ width:min(680px,100%); height:auto; }
+.printed-menu .caption{ text-align:center; max-width:52ch; }
+.menu-layout:has(.printed-menu:not([hidden])){ grid-template-columns:1fr; }
+.menu-layout:has(.printed-menu:not([hidden])) .jump{ display:none; }
+.menu-layout:has(.printed-menu:not([hidden])) .seg{ align-self:center; }
+@media (max-width: 767px){ .seg{ align-self:stretch; } .seg button{ flex:1; } .printed-menu a{ padding:6px; } }
