@@ -584,3 +584,4 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 .menu-layout:has(.printed-menu:not([hidden])) .jump{ display:none; }
 .menu-layout:has(.printed-menu:not([hidden])) .seg{ align-self:center; }
 @media (max-width: 767px){ .seg{ align-self:stretch; } .seg button{ flex:1; } .printed-menu a{ padding:6px; } }
+.hh-banner{ margin-bottom:0; align-self:stretch; }

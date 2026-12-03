@@ -24,7 +24,7 @@ MIS 4013 Web Design · Team: Hannah Park, Jesse Wilbanks, Elvis Hoang, Dominic S
 
 ```
 index.html      Home: slideshow hero, quick info, story teaser, food/drink, happy hour, visit, newsletter
-menu.html       Food / Drinks / Happy Hour tabs (deep links: menu.html#drinks, #happy-hour)
+menu.html       Food / Drinks tabs with happy hour banner, printed menu + web menu toggle (deep link: menu.html#drinks)
 specials.html   Happy hour & game day
 story.html      History timeline, Esquire recognition, gallery with lightbox
 visit.html      Hours, embedded Google Map, contact form (large-party fields), FAQ
@@ -70,7 +70,7 @@ Until this is done, the forms still validate and show a success message, but not
 | Mobile action bar | ≤767px: sticky Call · Directions · Hours (opens a sheet) · Menu |
 | Open-now badge | Utility bar, home quick-info, Visit page. Uses Norman (Central) time and handles open past midnight |
 | Slideshow | Home hero auto-advances every 6s. It has pause/play and dots, and pauses on hover or focus. It starts paused if the user prefers reduced motion |
-| Menu tabs | Click or use arrow keys; `menu.html#drinks` and `menu.html#happy-hour` open the matching tab |
+| Menu tabs | Click or use arrow keys; `menu.html#drinks` opens the Drinks tab; "Printed menu / Web menu" toggles the view |
 | Contact form | Submit empty → error summary with jump links. Pick "Large party" → date and group-size fields appear |
 | Careers | An "Apply for …" link preselects the position and scrolls to the form. "Days you can work" requires at least one day |
 | Gallery | Our Story → click a photo; ← / → keys move between photos, Esc closes |
