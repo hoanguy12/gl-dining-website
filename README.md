@@ -1,7 +1,15 @@
+https://hoanguy12.github.io/gl-dining-website/
+
+
+
 # The Library Bar & Grill — Website
 
 Final client website for **The Library Bar & Grill** (a GL Dining restaurant), 607 W Boyd St, Norman, OK.
 MIS 4013 Web Design · Team: Hannah Park, Jesse Wilbanks, Elvis Hoang, Dominic Sarmiento, Ben Weaver.
+
+> History: this replaces the team's initial development checkpoint (two-restaurant version with blu). blu closed in late 2026, so the final site covers The Library only. The checkpoint pages remain in the commit history.
+
+> AI use: the site code was built with the help of Claude (Anthropic) from the team's client requirements, design system and research; the team reviewed, tested and is completing the content.
 
 > Scope change: GL Dining closed blu Fine Wine & Food, so the site now covers The Library only. GL Dining appears as the parent brand ("Welcome to the Good Life!") in the footer.
 
@@ -25,7 +33,8 @@ careers.html    Positions + application form
 css/styles.css  All custom styles (design tokens at the top)
 js/main.js      Open-now status, slideshow, tabs, dialogs, lightbox, form validation and submission
 js/hours.js     Opening hours used by the "Open now" badge. Keep it in sync with the hours tables
-images/         Put photos here (see the shot list below)
+images/         Web-ready photos and logo used by the pages (see the shot list below)
+assets/photos/  Original client photos, logo and printed menus uploaded by the team
 ```
 
 ## Run locally (VS Code)
@@ -84,7 +93,7 @@ Landscape JPGs, at least **2000px wide** for heroes and **1200px** for everythin
 | story-hero.jpg | House exterior, wide |
 | story-patio.jpg | Patio through the foliage (portrait) |
 | kitchen.jpg | Fresh pizza out of the oven |
-| bar.jpg | Pints being poured |
+| bar.jpg | ✅ Beer taps (from team upload) |
 | patio.jpg, booths.jpg, gameday.jpg | Patio seating · wood booths inside · busy bar during a game |
 | happy-hour.jpg, gameday-2.jpg | Pizza and pints on a table · crowd watching a game |
 | gallery-1 … gallery-8.jpg | Bar · patio · house · taps · tomato basil garlic pizza · booths · Friday crowd · burger |
@@ -96,7 +105,7 @@ Get permission before posting photos where customers' faces are recognizable.
 
 - **Hours:** gldining.com lists Mon–Thu and Sun as "11 AM – 12 PM", which is almost certainly a typo. The site shows 11 AM–midnight Mon–Thu, 10 AM–midnight Sun, 11 AM–2 AM Fri and 10 AM–2 AM Sat. Confirm these.
 - **Phone:** the site uses (405) 360-4258 from gldining.com. Older listings show (405) 366-7465. Confirm which is current.
-- **Menu items and prices are samples.** Several dishes come from public listings (feta-stuffed pretzel, nachos, tomato basil garlic pizza, BBQ chicken pizza, turkey & mushroom melt, Chicago dog, pot roast bread bowl). Every price, and the draft/wine lists, need to come from the client's current menu.
+- **Menu** was transcribed from the client's printed menus in `assets/photos` (Food Menu.jpg, Drink menu.png). Proofread prices against them, and update both if the client sends a newer menu. Draft lists rotate, so expect changes.
 - **Esquire recognition** ("One of America's 10 Best College-Town Bars") comes from TravelOK. Confirm the wording and year.
 - **Happy hour:** we show it daily, 3–6 PM, because the current site lists no days. Confirm.
 - **Instagram / Facebook links** point to the platform home pages until the client gives us the handles (use Find in Files for `instagram.com/` and `facebook.com/` to update them).
