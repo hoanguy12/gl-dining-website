@@ -26,7 +26,7 @@ menu.html       Food / Drinks tabs with happy hour banner; printed menu + web me
 specials.html   Happy hour & game day
 story.html      History timeline, Esquire recognition, photo gallery with lightbox
 visit.html      Hours, Google Map, contact form, FAQ (reservations, patio, parking)
-careers.html    Positions + application form
+careers.html    Positions + "Apply" buttons that open the employment application (Google Form)
 404.html        Not-found page (GitHub Pages serves it automatically)
 css/styles.css  All custom styles (design tokens at the top)
 js/main.js      Open-now status, slideshow, tabs, dialogs, lightbox, form validation
@@ -53,7 +53,8 @@ To publish a change: **Git → Pull**, edit, then **Git Changes → Commit All �
 | Open-now badge | Utility bar, home quick info, Visit page. Uses Norman (Central) time and handles hours past midnight |
 | Slideshow | Home hero auto-advances every 6s; pause/play button and dots; pauses on hover or focus; starts paused if the user prefers reduced motion |
 | Menu | Food / Drinks tabs (click or arrow keys); "Printed menu / Web menu" toggle; `menu.html#drinks` opens Drinks |
-| Forms | Submit empty → error summary with jump links to each field. Contact: "Large party" shows date and group-size fields. Careers: "Apply for …" preselects the position |
+| Forms | Submit empty → error summary with jump links to each field. Contact: "Large party" shows date and group-size fields |
+| Careers | Every "Apply" button opens the employment application (Google Form) in a new tab |
 | Gallery | Our Story → click a photo; ← / → move between photos, Esc closes |
 | Click-to-call | All phone links use `tel:+14053604258` |
 | Social links | Instagram and Facebook icons in the top bar and footer open the business pages |
@@ -62,7 +63,7 @@ Accessibility: skip link; visible focus rings; a label on every field; errors ti
 
 ## Forms (demo status)
 
-The contact, newsletter and careers forms validate input but are **not connected to a service yet** (they post to a `YOUR_FORM_ID` placeholder). When submitted, they show a clear "not live yet" message with the phone number and address instead of pretending to send. See Handoff below for how each one gets connected.
+**Job applications** use a Google Form (Careers page). The contact and newsletter forms validate input but are **not connected to a service yet** (they post to a `YOUR_FORM_ID` placeholder). When submitted, they show a clear "not live yet" message with the phone number and address instead of pretending to send. See Handoff below for how each one gets connected.
 
 ## Photos
 
@@ -77,7 +78,7 @@ These items are intentionally temporary for the class submission and must be upd
    - Add a `CNAME` file with that domain to the repo, set it in Settings → Pages, and turn on "Enforce HTTPS".
    - Update the full URLs in each page's `<head>` (`og:url`, `og:image`, `canonical`) and the JSON-LD block on `index.html`, which currently point to the github.io address.
    - Don't change DNS without checking the client's existing records (current website, email), or they could go down.
-2. **Job applications link.** The client will collect applications with a Google Form they own. When the form is ready, replace the application form on `careers.html` with "Apply" buttons that open it (Google Forms pre-filled links can select the position automatically). Responses then go to the client's own Google Sheet.
+2. **Job applications link.** The Careers page links to a Google Form the team created for the demo. At handoff, replace it with a form GL Dining owns (or transfer ownership of this one) so applications go to the client's own Google Sheet: update the `APPLY` link in `careers.html` (all "Apply" buttons use the same URL).
 3. **Contact form and email list.** Replace the contact form with "Email us / Call us" buttons once the client confirms which email address to publish, and link the "Stay in touch" sign-up to the client's email-list form. Until then both show the demo message.
 
 ## Known issues / to confirm with the client
