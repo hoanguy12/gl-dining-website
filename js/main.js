@@ -136,7 +136,7 @@
       cur = (n + items.length) % items.length; const b = items[cur];
       phBox.className = "ph " + b.dataset.v;
       img.hidden = false; img.alt = b.dataset.alt; img.src = b.dataset.src; img.onerror = () => (img.hidden = true);
-      $("[data-lb-cap]", lb).textContent = "Photo · " + b.dataset.alt;
+      $("[data-lb-cap]", lb).setAttribute("data-cap", "Photo · " + b.dataset.alt);
       $("[data-lb-text]", lb).textContent = b.dataset.alt;
       $("[data-lb-count]", lb).textContent = `${cur + 1} / ${items.length}`;
     };
