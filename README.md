@@ -101,6 +101,17 @@ Landscape JPGs, at least **2000px wide** for heroes and **1200px** for everythin
 
 Get permission before posting photos where customers' faces are recognizable.
 
+## Handoff: to update when ownership transfers to GL Dining
+
+These items are intentionally temporary for the class submission and must be updated when the site is handed over to the client:
+
+1. **Domain.** The site currently runs at `https://hoanguy12.github.io/gl-dining-website/` (required public URL for the course). At launch it should move to a GL Dining domain, for example **library.gldining.com** (or gldining.com itself, since blu has closed).
+   - Client's domain manager adds a DNS `CNAME` record pointing the chosen name to GitHub Pages (or the client's new host).
+   - Add a `CNAME` file with that domain to the repo, set it in Settings → Pages, and turn on "Enforce HTTPS".
+   - Update the full URLs in each page's `<head>` (`og:url`, `og:image`, `canonical`) and the JSON-LD block on `index.html`, which currently point to the github.io address.
+   - Don't change DNS without checking the client's existing records (current website, email), or they could go down.
+2. **Job applications link.** The client will collect applications with a Google Form they own. When the form is ready, replace the application form on `careers.html` with "Apply" buttons that open it (Google Forms pre-filled links can select the position automatically). Responses then go to the client's own Google Sheet.
+
 ## Known issues / to confirm with the client
 
 - **Hours:** gldining.com lists Mon–Thu and Sun as "11 AM – 12 PM", which is almost certainly a typo. The site shows 11 AM–midnight Mon–Thu, 10 AM–midnight Sun, 11 AM–2 AM Fri and 10 AM–2 AM Sat. Confirm these.
