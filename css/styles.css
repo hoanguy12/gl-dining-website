@@ -592,3 +592,19 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 .notice-demo .ic{ color:var(--brass-text); }
 .on-dark .notice-demo{ background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.3); }
 .on-dark .notice-demo .ic{ color:var(--brass-light); }
+
+/* "by GL Dining" endorsed-brand lockup */
+.lockup{ display:flex; align-items:center; gap:14px; flex:none; }
+.by-gl{ display:inline-flex; align-items:baseline; gap:6px; padding-left:14px; border-left:1px solid var(--line-strong);
+  font-family:var(--font-label); font-weight:600; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-muted); white-space:nowrap; line-height:1.2; }
+.by-gl-by{ font-family:var(--font-display); font-style:italic; font-weight:400; font-size:14px; letter-spacing:0; text-transform:none; color:var(--brass-text); }
+.ftr-endorse{ font-family:var(--font-label); font-weight:600; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-light); }
+.ftr .gl-mark b{ font-size:18px; letter-spacing:.32em; }
+.ftr .gl-mark i{ font-size:15px; }
+@media (max-width: 1200px) and (min-width: 1024px){ .by-gl{ font-size:11px; letter-spacing:.14em; } .nav a{ padding:0 9px; } }
+@media (max-width: 767px){
+  .lockup{ flex-direction:column; align-items:flex-start; gap:2px; }
+  .by-gl{ border-left:0; padding-left:2px; font-size:10px; letter-spacing:.16em; }
+  .by-gl-by{ font-size:12px; }
+  .hdr-in .logo-img{ height:36px; }
+}
