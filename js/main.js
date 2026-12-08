@@ -196,10 +196,11 @@
     const btn = $("[type=submit]", form);
     btn.classList.add("is-loading"); btn.setAttribute("aria-busy", "true"); btn.disabled = true;
 
-    let ok = true;
+    let ok = true, demo = false;
     if (PLACEHOLDER.test(form.action)) {
+      demo = true;
       // Not yet connected to a form service (see README → "Connect the forms").
-      console.info("[The Library] Form endpoint not configured — submission was not sent.", Object.fromEntries(new FormData(form)));
+      console.info("[The Library] Form endpoint not configured — submission was not sent.");
       await new Promise((r) => setTimeout(r, 600));
     } else {
       try {
@@ -221,7 +222,14 @@
       contact: [`${thanks} Your message is in.`, "We usually reply within one business day. Need us sooner? Call (405) 360-4258."],
       apply: [`${thanks} Your application is in.`, "A manager will reach out if your availability is a match."]
     }[kind];
-    const html = `<div class="notice notice-success" role="status" tabindex="-1">${ic("check")}<div><b>${MSG[0]}</b>${MSG[1]}</div></div>`;
+    const DEMO = {
+      newsletter: ["Thanks! Email sign-up isn’t live yet.", "This is a demo version of the site, so your email wasn’t saved. Follow us on Instagram or Facebook for news in the meantime."],
+      contact: ["Thanks! Online messages aren’t live yet.", "This is a demo version of the site, so your message wasn’t sent. Please call us at (405) 360-4258."],
+      apply: ["Thanks! Online applications aren’t live yet.", "This is a demo version of the site, so your application wasn’t sent. Stop by 607 W Boyd St and ask for a manager, or call (405) 360-4258."]
+    }[kind];
+    const html = demo
+      ? `<div class="notice notice-demo" role="status" tabindex="-1">${ic("info")}<div><b>${DEMO[0]}</b>${DEMO[1]}</div></div>`
+      : `<div class="notice notice-success" role="status" tabindex="-1">${ic("check")}<div><b>${MSG[0]}</b>${MSG[1]}</div></div>`;
     if (kind === "newsletter") {
       form.insertAdjacentHTML("afterend", html); form.hidden = true; form.nextElementSibling.focus();
     } else {

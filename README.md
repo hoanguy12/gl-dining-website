@@ -5,101 +5,68 @@ https://hoanguy12.github.io/gl-dining-website/
 # The Library Bar & Grill — Website
 
 Final client website for **The Library Bar & Grill** (a GL Dining restaurant), 607 W Boyd St, Norman, OK.
-MIS 4013 Web Design · Team: Hannah Park, Jesse Wilbanks, Elvis Hoang, Dominic Sarmiento, Ben Weaver.
+MIS 4013 Web Design · Team: Hannah Park, Jesse Willbanks, Elvis Hoang, Dominic Sarmiento, Ben Weaver.
 
 > History: this replaces the team's initial development checkpoint (two-restaurant version with blu). blu closed in late 2026, so the final site covers The Library only. The checkpoint pages remain in the commit history.
 
 > AI use: the site code was built with the help of Claude (Anthropic) from the team's client requirements, design system and research; the team reviewed, tested and is completing the content.
 
-> Scope change: GL Dining closed blu Fine Wine & Food, so the site now covers The Library only. GL Dining appears as the parent brand ("Welcome to the Good Life!") in the footer.
-
 ## Platform
 
 - Static site: **HTML5 + CSS3 + vanilla JavaScript**, with **Pure.css 3.1** (base and responsive grids, stored locally in `css/vendor/`).
-- No build step and no server code. It deploys to any static host. We use **GitHub Pages**.
-- Fonts come from Google Fonts: Libre Caslon Text (display), Source Sans 3 (body) and Jost (labels).
-- Forms post to **Formspree** (free tier), because a static host can't receive form data.
+- No build step and no server code. Hosted on **GitHub Pages** from the `master` branch, root folder.
+- Fonts: Google Fonts (Libre Caslon Text, Source Sans 3, Jost). Map: Google Maps embed (no API key).
+- Live site: https://hoanguy12.github.io/gl-dining-website/ · Repo: https://github.com/hoanguy12/gl-dining-website
 
 ## Project structure
 
 ```
-index.html      Home: slideshow hero, quick info, story teaser, food/drink, happy hour, visit, newsletter
-menu.html       Food / Drinks tabs with happy hour banner, printed menu + web menu toggle (deep link: menu.html#drinks)
+index.html      Home: photo slideshow, quick info, story, food/drink, happy hour, visit, newsletter
+menu.html       Food / Drinks tabs with happy hour banner; printed menu + web menu toggle
 specials.html   Happy hour & game day
-story.html      History timeline, Esquire recognition, gallery with lightbox
-visit.html      Hours, embedded Google Map, contact form (large-party fields), FAQ
+story.html      History timeline, Esquire recognition, photo gallery with lightbox
+visit.html      Hours, Google Map, contact form, FAQ (reservations, patio, parking)
 careers.html    Positions + application form
 404.html        Not-found page (GitHub Pages serves it automatically)
 css/styles.css  All custom styles (design tokens at the top)
-js/main.js      Open-now status, slideshow, tabs, dialogs, lightbox, form validation and submission
-js/hours.js     Opening hours used by the "Open now" badge. Keep it in sync with the hours tables
-images/         Web-ready photos and logo used by the pages (see the shot list below)
+js/main.js      Open-now status, slideshow, tabs, dialogs, lightbox, form validation
+js/hours.js     Opening hours for the "Open now" badge; keep in sync with the hours tables
+images/         Web-ready photos, logo, printed menus and icons used by the pages
 assets/photos/  Original client photos, logo and printed menus uploaded by the team
 ```
 
-## Run locally (VS Code)
+## Run locally (Visual Studio)
 
-1. Open the folder in VS Code.
-2. Install the **Live Server** extension, right-click `index.html`, and choose **Open with Live Server**.
-3. Use the Chrome DevTools device toolbar (Ctrl/Cmd + Shift + M) to test at 390px (mobile), 834px (tablet) and 1440px (desktop).
+1. Clone the repo: **Git → Clone Repository** → `https://github.com/hoanguy12/gl-dining-website`.
+2. **File → Open → Web Site…** and select the cloned folder (the one that contains `index.html`).
+3. Right-click `index.html` → **Set As Start Page** → press **F5**.
+4. Test at 390px (mobile), 834px (tablet) and 1440px (desktop) with the browser's device toolbar (F12 → Ctrl+Shift+M).
 
-## Deploy to GitHub Pages
-
-1. Push the repo to GitHub, with the site files at the repo root.
-2. On GitHub, open **Settings → Pages → Build and deployment**, set Source to **Deploy from a branch**, and pick Branch **main** and folder **/ (root)**. Click Save.
-3. After about a minute the site is live at `https://<username>.github.io/<repo>/`.
-4. **Test the live URL**, not just Live Server. Click every nav link, submit each form and try the phone links on a real phone.
-5. Update `"url"` in the JSON-LD block near the top of `index.html` to the live URL.
-
-## Connect the forms (required before submitting)
-
-Three forms (newsletter, contact, careers) post to `https://formspree.io/f/YOUR_FORM_ID`.
-
-1. Create a free account at formspree.io and make a new form. The client's email or a team inbox can receive submissions.
-2. Copy the form ID (for example `xyzabcd`).
-3. In VS Code, use **Find & Replace in Files** (Ctrl/Cmd + Shift + H) to replace `YOUR_FORM_ID` with that ID in every file.
-4. Submit each form on the live site once and confirm the email arrives.
-
-Until this is done, the forms still validate and show a success message, but nothing is sent. The browser console logs the data instead.
+To publish a change: **Git → Pull**, edit, then **Git Changes → Commit All → Push**. GitHub Pages updates within 1–2 minutes (hard refresh with Ctrl+F5).
 
 ## How to test
 
 | Feature | How to check |
 |---|---|
-| Navigation | Desktop top nav; on ≤1023px the ☰ button opens a drawer (Esc or × closes it) |
+| Navigation | Desktop top nav; at ≤1023px the ☰ button opens a drawer (Esc or × closes it) |
 | Mobile action bar | ≤767px: sticky Call · Directions · Hours (opens a sheet) · Menu |
-| Open-now badge | Utility bar, home quick-info, Visit page. Uses Norman (Central) time and handles open past midnight |
-| Slideshow | Home hero auto-advances every 6s. It has pause/play and dots, and pauses on hover or focus. It starts paused if the user prefers reduced motion |
-| Menu tabs | Click or use arrow keys; `menu.html#drinks` opens the Drinks tab; "Printed menu / Web menu" toggles the view |
-| Contact form | Submit empty → error summary with jump links. Pick "Large party" → date and group-size fields appear |
-| Careers | An "Apply for …" link preselects the position and scrolls to the form. "Days you can work" requires at least one day |
-| Gallery | Our Story → click a photo; ← / → keys move between photos, Esc closes |
+| Open-now badge | Utility bar, home quick info, Visit page. Uses Norman (Central) time and handles hours past midnight |
+| Slideshow | Home hero auto-advances every 6s; pause/play button and dots; pauses on hover or focus; starts paused if the user prefers reduced motion |
+| Menu | Food / Drinks tabs (click or arrow keys); "Printed menu / Web menu" toggle; `menu.html#drinks` opens Drinks |
+| Forms | Submit empty → error summary with jump links to each field. Contact: "Large party" shows date and group-size fields. Careers: "Apply for …" preselects the position |
+| Gallery | Our Story → click a photo; ← / → move between photos, Esc closes |
 | Click-to-call | All phone links use `tel:+14053604258` |
+| Social links | Instagram and Facebook icons in the top bar and footer open the business pages |
 
-Accessibility: skip link; visible focus rings; every field has a label; error messages tied to fields with `aria-describedby`; dialogs use native `<dialog>`; tap targets are at least 44px; text contrast meets WCAG AA (palette from the GL Dining design system); reduced motion is respected.
+Accessibility: skip link; visible focus rings; a label on every field; errors tied to fields with `aria-describedby`; native `<dialog>` for overlays; tap targets at least 44px; WCAG AA text contrast; alt text on every photo; reduced motion respected.
 
-## Photos (send these, drop them in `/images` with these exact names)
+## Forms (demo status)
 
-Landscape JPGs, at least **2000px wide** for heroes and **1200px** for everything else, compressed to under about 400 KB each (squoosh.app works well). Until a file exists, its slot shows a styled placeholder with a caption.
+The contact, newsletter and careers forms validate input but are **not connected to a service yet** (they post to a `YOUR_FORM_ID` placeholder). When submitted, they show a clear "not live yet" message with the phone number and address instead of pretending to send. See Handoff below for how each one gets connected.
 
-| File | Shot |
-|---|---|
-| hero-1.jpg | The bar at night, warm lamplight |
-| hero-2.jpg | Patio with string lights / greenery |
-| hero-3.jpg | The house from Boyd St |
-| hero-4.jpg | Draft taps |
-| hero-5.jpg | Friends sharing pizza and pints |
-| story-house.jpg | House exterior (portrait 4:5) |
-| story-hero.jpg | House exterior, wide |
-| story-patio.jpg | Patio through the foliage (portrait) |
-| kitchen.jpg | Fresh pizza out of the oven |
-| bar.jpg | ✅ Beer taps (from team upload) |
-| patio.jpg, booths.jpg, gameday.jpg | Patio seating · wood booths inside · busy bar during a game |
-| happy-hour.jpg, gameday-2.jpg | Pizza and pints on a table · crowd watching a game |
-| gallery-1 … gallery-8.jpg | Bar · patio · house · taps · tomato basil garlic pizza · booths · Friday crowd · burger |
-| og-image.jpg | 1200×630 share image (shown when the link is posted on social media) |
+## Photos
 
-Get permission before posting photos where customers' faces are recognizable.
+All slots are filled from photos the team uploaded (client website and social media, used with the owner's permission), resized for the web, except the two **game-day** slots (`gameday.jpg` on Home and `gameday-2.jpg` on the Happy Hour page), which still show a styled placeholder. Originals are in `assets/photos/` and the repo root.
 
 ## Handoff: to update when ownership transfers to GL Dining
 
@@ -111,15 +78,15 @@ These items are intentionally temporary for the class submission and must be upd
    - Update the full URLs in each page's `<head>` (`og:url`, `og:image`, `canonical`) and the JSON-LD block on `index.html`, which currently point to the github.io address.
    - Don't change DNS without checking the client's existing records (current website, email), or they could go down.
 2. **Job applications link.** The client will collect applications with a Google Form they own. When the form is ready, replace the application form on `careers.html` with "Apply" buttons that open it (Google Forms pre-filled links can select the position automatically). Responses then go to the client's own Google Sheet.
+3. **Contact form and email list.** Replace the contact form with "Email us / Call us" buttons once the client confirms which email address to publish, and link the "Stay in touch" sign-up to the client's email-list form. Until then both show the demo message.
 
 ## Known issues / to confirm with the client
 
-- **Hours:** gldining.com lists Mon–Thu and Sun as "11 AM – 12 PM", which is almost certainly a typo. The site shows 11 AM–midnight Mon–Thu, 10 AM–midnight Sun, 11 AM–2 AM Fri and 10 AM–2 AM Sat. Confirm these.
+- **Hours:** gldining.com lists Mon–Thu and Sun as "11 AM – 12 PM", which is almost certainly a typo. The site shows 11 AM–midnight Mon–Thu, 10 AM–midnight Sun, 11 AM–2 AM Fri and 10 AM–2 AM Sat. Confirm with the owner.
 - **Phone:** the site uses (405) 360-4258 from gldining.com. Older listings show (405) 366-7465. Confirm which is current.
-- **Menu** was transcribed from the client's printed menus in `assets/photos` (Food Menu.jpg, Drink menu.png). Proofread prices against them, and update both if the client sends a newer menu. Draft lists rotate, so expect changes.
-- **Esquire recognition** ("One of America's 10 Best College-Town Bars") comes from TravelOK. Confirm the wording and year.
-- **Happy hour:** we show it daily, 3–6 PM, because the current site lists no days. Confirm.
-- **Instagram / Facebook links** point to the platform home pages until the client gives us the handles (use Find in Files for `instagram.com/` and `facebook.com/` to update them).
-- **Parking FAQ** is general guidance. Replace it with the client's own notes.
-- Forms need the Formspree ID (see above). The careers form doesn't take résumé uploads, because Formspree's free tier doesn't support file uploads.
-- The Google Map is an embed that needs no API key. It needs an internet connection and won't load when the page is opened as a local file in some browsers. Use Live Server.
+- **Menu** was transcribed from the client's printed menus (`assets/photos/Food Menu.jpg`, `Drink menu.png`). Draft lists rotate, so prices and beers will change. Update `menu.html` and the printed menu images together.
+- **Esquire recognition** ("One of America's 10 Best College-Town Bars") comes from TravelOK. Confirm the wording and year with the owner.
+- **Happy hour** is shown as daily, 3–6 PM, because the current site lists no days. Confirm.
+- **Forms** are in demo mode (see Forms above). Résumé uploads aren't supported.
+- **Domain** is the course-required github.io address until handoff (see Handoff above).
+- The Google Map needs an internet connection and may not load when a page is opened directly as a file; use Visual Studio (F5) or the live site.

@@ -588,3 +588,7 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 .ph-cap:empty{ display:none; }
 .ph-cap[data-cap]{ display:block; }
 .ph-cap[data-cap]::before{ content:attr(data-cap); }
+.notice-demo{ background:var(--parchment); color:var(--ink); border:1px solid var(--line-strong); }
+.notice-demo .ic{ color:var(--brass-text); }
+.on-dark .notice-demo{ background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.3); }
+.on-dark .notice-demo .ic{ color:var(--brass-light); }
