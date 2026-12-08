@@ -627,3 +627,17 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 @media (max-width: 767px){ .walk-facts{ grid-template-columns:1fr; } }
 .role .eyebrow{ font-size:11px; }
 .apply-card{ gap:14px; }
+
+/* Game-day photo with overlay */
+.card-media{ position:relative; }
+.gd-tag{ position:absolute; left:14px; top:14px; z-index:3; background:var(--oxblood); color:var(--cream); font-family:var(--font-label); font-weight:600; font-size:12px;
+  letter-spacing:.2em; text-transform:uppercase; padding:8px 13px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+.gd-photo{ position:relative; border-radius:var(--radius-lg); overflow:hidden; aspect-ratio:3/2; box-shadow:var(--shadow-2); }
+.gd-photo .ph{ position:absolute; inset:0; }
+.gd-photo::after{ content:""; position:absolute; inset:0; z-index:2; background:linear-gradient(180deg,rgba(10,12,10,.05) 30%,rgba(10,12,10,.88)); pointer-events:none; }
+.gd-photo .gd-tag{ left:22px; top:20px; }
+.gd-copy{ position:absolute; left:26px; right:26px; bottom:22px; z-index:3; color:#fff; display:flex; flex-direction:column; gap:8px; }
+.gd-head{ font-family:var(--font-display); font-size:30px; line-height:1.18; }
+.gd-head i{ color:var(--cream); }
+.gd-facts{ font-size:15px; color:rgba(255,255,255,.9); }
+@media (max-width: 767px){ .gd-head{ font-size:22px; } .gd-copy{ left:16px; right:16px; bottom:14px; } .gd-facts{ font-size:13px; } .gd-photo{ aspect-ratio:4/3; } }
