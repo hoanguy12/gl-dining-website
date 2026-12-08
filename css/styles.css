@@ -612,3 +612,16 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 .gl-logo{ height:22px; width:auto; display:block; }
 .gl-logo-ftr{ height:36px; width:auto; display:block; margin-bottom:6px; }
 @media (max-width: 767px){ .gl-logo{ height:16px; } .by-gl{ gap:6px; } }
+
+/* Walking map (game day) */
+.walk-map{ display:block; width:100%; height:100%; }
+.card-map{ background:#F2EADB; }
+.card-map .walk-map{ position:absolute; inset:0; }
+.map-card{ margin:0; background:var(--surface); border-radius:var(--radius-lg); overflow:hidden; color:var(--ink); box-shadow:var(--shadow-2); }
+.map-card .walk-map{ aspect-ratio:3/2; height:auto; }
+.map-card figcaption{ padding:18px 20px 16px; display:flex; flex-direction:column; gap:10px; }
+.walk-facts{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.walk-facts li{ display:flex; flex-direction:column; gap:2px; padding-left:12px; border-left:2px solid var(--brass); }
+.walk-facts b{ font-family:var(--font-display); font-weight:400; font-size:19px; color:var(--forest); line-height:1.2; }
+.walk-facts span{ font-size:13px; color:var(--ink-muted); }
+@media (max-width: 767px){ .walk-facts{ grid-template-columns:1fr; } }
