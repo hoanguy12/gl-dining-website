@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
+<defs>
+ <radialGradient id="glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FCE7A6"/><stop offset=".55" stop-color="#F2B754"/><stop offset="1" stop-color="#D98A2B"/></radialGradient>
+ <radialGradient id="grn" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#B9E08F"/><stop offset="1" stop-color="#4F9A3E"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="600" height="200" rx="4" fill="#3A2716"/>
+<rect x="12" y="12" width="576" height="176" fill="url(#glow)"/>
+<g fill="#C8442E"><rect x="12" y="12" width="576" height="16"/><rect x="12" y="172" width="576" height="16"/><rect x="12" y="12" width="16" height="176"/><rect x="572" y="12" width="16" height="176"/></g>
+<g fill="#E9C15C" opacity=".9"><rect x="28" y="28" width="544" height="10"/><rect x="28" y="162" width="544" height="10"/></g>
+<path d="M300 44 L392 100 L300 156 L208 100 Z" fill="url(#grn)"/>
+<path d="M300 76 L338 100 L300 124 L262 100 Z" fill="#D9607A"/>
+<path d="M96 100 l26 -20 l26 20 l-26 20 z M452 100 l26 -20 l26 20 l-26 20 z" fill="#C24F6A"/>
+<g fill="none" stroke="#2E2014" stroke-width="3" stroke-linejoin="round">
+ <rect x="28" y="28" width="544" height="144"/><rect x="28" y="38" width="544" height="124"/>
+ <path d="M300 44 L392 100 L300 156 L208 100 Z"/><path d="M300 76 L338 100 L300 124 L262 100 Z"/>
+ <path d="M96 100 l26 -20 l26 20 l-26 20 z M452 100 l26 -20 l26 20 l-26 20 z"/>
+ <path d="M28 38 L208 100 L28 162 M572 38 L392 100 L572 162 M148 100 H208 M392 100 H452 M28 100 H96 M504 100 H572"/>
+ <path d="M300 38 V44 M300 156 V162"/>
+</g></svg>
