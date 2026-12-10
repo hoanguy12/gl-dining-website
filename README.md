@@ -81,6 +81,8 @@ These items are intentionally temporary for the class submission and must be upd
 2. **Job applications link.** The Careers page links to a Google Form the team created for the demo. At handoff, replace it with a form GL Dining owns (or transfer ownership of this one) so applications go to the client's own Google Sheet: update the `APPLY` link in `careers.html` (all "Apply" buttons use the same URL).
 3. **Contact form and email list.** Replace the contact form with "Email us / Call us" buttons once the client confirms which email address to publish, and link the "Stay in touch" sign-up to the client's email-list form. Until then both show the demo message.
 
+4. **Reviews strip (Home).** Google, Yelp and Tripadvisor ratings are typed in by hand (`REVIEWS` values in `index.html`, "as of December 2026") and link out to each site. Update them every few months, or replace the strip with an official live widget once GL Dining claims its Tripadvisor listing and connects a Google reviews service. Don't copy review text onto the site; link to it.
+
 ## Known issues / to confirm with the client
 
 - **Hours:** gldining.com lists Mon–Thu and Sun as "11 AM – 12 PM", which is almost certainly a typo. The site shows 11 AM–midnight Mon–Thu, 10 AM–midnight Sun, 11 AM–2 AM Fri and 10 AM–2 AM Sat. Confirm with the owner.
@@ -89,5 +91,6 @@ These items are intentionally temporary for the class submission and must be upd
 - **Esquire recognition** ("One of America's 10 Best College-Town Bars") comes from TravelOK. Confirm the wording and year with the owner.
 - **Happy hour** is shown as daily, 3–6 PM, because the current site lists no days. Confirm.
 - **Forms** are in demo mode (see Forms above). Résumé uploads aren't supported.
+- **Ratings** in the Home reviews strip are a December 2026 snapshot (Yelp 4.0 from 128 reviews, Tripadvisor 4.1 from 53). The Google rating isn't shown yet; the card links to Google reviews.
 - **Domain** is the course-required github.io address until handoff (see Handoff above).
 - The Google Map needs an internet connection and may not load when a page is opened directly as a file; use Visual Studio (F5) or the live site.

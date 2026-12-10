@@ -644,3 +644,22 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 
 /* Menu: keep category headings clear of the sticky header + Food/Drinks bar when jumping */
 .menu-cat{ scroll-margin-top:72px; }
+
+/* "What guests are saying" ratings strip */
+.rv-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.rv-card{ display:flex; flex-direction:column; gap:10px; padding:22px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-md);
+  text-decoration:none; color:var(--ink); transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease; min-height:168px; }
+.rv-card:hover{ box-shadow:var(--shadow-2); border-color:var(--brass); transform:translateY(-2px); }
+.rv-site{ font-family:var(--font-label); font-weight:600; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--brass-text); }
+.rv-top{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; }
+.rv-score{ font-family:var(--font-display); font-size:40px; line-height:1; color:var(--forest); }
+.rv-score-none{ font-size:24px; }
+.rv-stars{ --pct:80%; position:relative; display:inline-block; font-size:18px; letter-spacing:2px; line-height:1;
+  background:linear-gradient(90deg, var(--brass) var(--pct), var(--line) var(--pct)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.rv-stars::before{ content:"★★★★★"; }
+.rv-count{ width:100%; font-size:14px; color:var(--ink-muted); }
+.rv-link{ margin-top:auto; display:inline-flex; align-items:center; gap:6px; font-family:var(--font-label); font-weight:500; font-size:15px; color:var(--forest); }
+.rv-link .ic{ width:16px; height:16px; }
+.rv-card:hover .rv-link{ text-decoration:underline; text-underline-offset:4px; }
+@media (max-width: 1023px){ .rv-grid{ margin-top:8px; } }
+@media (max-width: 767px){ .rv-grid{ grid-template-columns:1fr; gap:10px; } .rv-card{ min-height:0; flex-direction:row; flex-wrap:wrap; align-items:center; } .rv-site{ width:100%; } .rv-link{ margin:0 0 0 auto; } .rv-score{ font-size:32px; } }
