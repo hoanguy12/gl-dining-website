@@ -83,6 +83,9 @@ These items are intentionally temporary for the class submission and must be upd
 
 4. **Reviews strip (Home).** Google, Yelp and Tripadvisor ratings are typed in by hand (`REVIEWS` values in `index.html`, "as of December 2026") and link out to each site. Update them every few months, or replace the strip with an official live widget once GL Dining claims its Tripadvisor listing and connects a Google reviews service. Don't copy review text onto the site; link to it.
 
+5. **Accounts and ownership.** Transfer this GitHub repository to a GL Dining account (Settings → General → Transfer ownership), then re-enable GitHub Pages there. Transfer ownership of the Google Form(s) to a GL Dining Google account. After handoff, the team should not hold any of the client's logins.
+6. **Old page and launch check.** Point the current gldining.com Library page to the new site (a link or redirect). After launch, test every form, phone link and Maps link on the live address.
+
 ## Known issues / to confirm with the client
 
 - **Hours:** gldining.com lists Mon–Thu and Sun as "11 AM – 12 PM", which is almost certainly a typo. The site shows 11 AM–midnight Mon–Thu, 10 AM–midnight Sun, 11 AM–2 AM Fri and 10 AM–2 AM Sat. Confirm with the owner.
