@@ -641,3 +641,6 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 .gd-head i{ color:var(--cream); }
 .gd-facts{ font-size:15px; color:rgba(255,255,255,.9); }
 @media (max-width: 767px){ .gd-head{ font-size:22px; } .gd-copy{ left:16px; right:16px; bottom:14px; } .gd-facts{ font-size:13px; } .gd-photo{ aspect-ratio:4/3; } }
+
+/* Menu: keep category headings clear of the sticky header + Food/Drinks bar when jumping */
+.menu-cat{ scroll-margin-top:72px; }
