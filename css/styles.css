@@ -663,3 +663,10 @@ blockquote.pull footer{ margin-top:14px; font-family:var(--font-label); font-sty
 .rv-card:hover .rv-link{ text-decoration:underline; text-underline-offset:4px; }
 @media (max-width: 1023px){ .rv-grid{ margin-top:8px; } }
 @media (max-width: 767px){ .rv-grid{ grid-template-columns:1fr; gap:10px; } .rv-card{ min-height:0; flex-direction:row; flex-wrap:wrap; align-items:center; } .rv-site{ width:100%; } .rv-link{ margin:0 0 0 auto; } .rv-score{ font-size:32px; } }
+
+/* Green page headers: lead-line pattern from the stained-glass panel in The Library's ceiling */
+.page-head{ background-color:var(--forest);
+  background-image:linear-gradient(90deg, rgba(31,59,45,.97) 32%, rgba(31,59,45,.6) 62%, rgba(31,59,45,.35)), url("../images/stained-glass-pattern.svg");
+  background-size:auto, 300px 100px; }
+.page-head::after{ display:none; }
+@media (max-width: 767px){ .page-head{ background-image:linear-gradient(90deg, rgba(31,59,45,.95), rgba(31,59,45,.7)), url("../images/stained-glass-pattern.svg"); background-size:auto, 240px 80px; } }
