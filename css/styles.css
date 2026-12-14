@@ -76,7 +76,7 @@ a{ color:inherit; }
 /* Ornamental rule (pub signage feel) */
 .rule{ display:flex; align-items:center; gap:14px; color:var(--brass); }
 .rule::before,.rule::after{ content:""; flex:1; height:1px; background:currentColor; opacity:.6; }
-.rule svg{ width:18px; height:18px; }
+.rule svg{ width:26px; height:26px; stroke-width:1.6; }
 .center .rule{ width:min(320px,100%); }
 
 /* ---------- Type ---------- */
