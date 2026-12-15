@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ICON = {
-    pause: '<path d="M9 6v12M15 6v12"/>', play: '<path d="M8 5.5l10 6.5-10 6.5z"/>',
+    
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
     info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.01"/>'
   };
@@ -71,60 +71,40 @@
   }
   paintStatus(); setInterval(paintStatus, 60000);
 
-  /* ---------- Hero slideshow (continuous, with pause) ---------- */
+  /* ---------- Hero slideshow (continuous) ---------- */
   const ss = $("[data-slideshow]");
   if (ss) {
-    const slides = $$(".slide", ss), dots = $$("[data-ss-go]"), toggle = $("[data-ss-toggle]");
-    let i = 0, timer = null, paused = reduceMotion, hold = false;
+    const slides = $$(".slide", ss), dots = $$("[data-ss-go]");
+    let i = 0, timer = null, hold = false;
     const go = (n) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k !== i); });
       dots.forEach((d, k) => d.setAttribute("aria-current", k === i));
     };
     const tick = () => { if (!hold && !document.hidden) go(i + 1); };
-    const run = () => { clearInterval(timer); if (!paused) timer = setInterval(tick, 6000); };
-    const paintToggle = () => { toggle.innerHTML = ic(paused ? "play" : "pause"); toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow"); };
-    toggle.addEventListener("click", () => { paused = !paused; paintToggle(); run(); });
+    const run = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(tick, 6000); };
     dots.forEach((d) => d.addEventListener("click", () => { go(+d.dataset.ssGo); run(); }));
+    // Hold only while a keyboard user is inside the hero (not on mouse hover or after a click)
     const hero = ss.closest(".hero");
-    hero.addEventListener("mouseenter", () => (hold = true)); hero.addEventListener("mouseleave", () => (hold = false));
-    hero.addEventListener("focusin", () => (hold = true)); hero.addEventListener("focusout", () => (hold = false));
-    paintToggle(); run();
+    hero.addEventListener("focusin", (e) => (hold = e.target.matches(":focus-visible")));
+    hero.addEventListener("focusout", () => (hold = false));
+    run();
   }
 
-  /* ---------- Menu tabs (ARIA tabs + deep links) ---------- */
-  const tabs = $$('[role="tab"]');
-  if (tabs.length) {
-    const select = (tab, focus) => {
-      tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !on; });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((t, k) => {
-      t.addEventListener("click", () => { select(t); history.replaceState(null, "", "#" + t.dataset.tab); });
-      t.addEventListener("keydown", (e) => {
-        const n = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (n === undefined) return;
-        e.preventDefault(); const nt = tabs[(n + tabs.length) % tabs.length]; select(nt, true); history.replaceState(null, "", "#" + nt.dataset.tab);
-      });
-    });
-    const fromHash = () => {
-      const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
-      const tab = tabs.find((t) => t.dataset.tab === id);
-      if (tab) { select(tab); window.scrollTo({ top: 0 }); return; }
-      const el = document.getElementById(id), panel = el && el.closest('[role="tabpanel"]');
-      if (panel) { select(tabs.find((t) => t.getAttribute("aria-controls") === panel.id)); requestAnimationFrame(() => el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" })); }
-    };
-    fromHash(); window.addEventListener("hashchange", fromHash);
-
-    // Highlight the category in view
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const panel = en.target.closest('[role="tabpanel"]');
-        $$(".jump a", panel).forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
-      }), { rootMargin: "-30% 0px -60% 0px" });
-      $$(".menu-cat[id]").forEach((c) => io.observe(c));
-    }
+  /* ---------- Menu: Food / Drinks bar highlights the section in view ---------- */
+  const secLinks = $$('.menu-wrap .tabs a[href^="#"]');
+  if (secLinks.length && "IntersectionObserver" in window) {
+    const mark = (id) => secLinks.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + id));
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => en.isIntersecting && mark(en.target.id)), { rootMargin: "-35% 0px -60% 0px" });
+    $$(".menu-section[id]").forEach((sct) => io.observe(sct));
+    mark("food");
+    // Highlight the category in view in each section's jump list
+    const io2 = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const sec = en.target.closest(".menu-section");
+      $$(".jump a", sec).forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    $$(".menu-cat[id]").forEach((cat) => io2.observe(cat));
   }
 
   /* ---------- Gallery lightbox ---------- */
@@ -273,11 +253,15 @@
     const v = b.dataset.view;
     wrap.querySelectorAll(".seg [data-view]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.view === v));
     wrap.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== v));
-    if (b.closest(".seg") === null) wrap.querySelector(`.seg [data-view="${v}"]`).focus();
+    if (b.closest(".seg") === null) {
+      const sec = b.closest(".menu-section");
+      wrap.querySelector(`.seg [data-view="${v}"]`).focus({ preventScroll: true });
+      if (sec) sec.scrollIntoView();
+    }
   });
   // Deep links to a category (menu.html#cat-pizza) open the web menu
   const id = decodeURIComponent(location.hash.slice(1));
   const el = id && document.getElementById(id);
   const pane = el && el.closest('[data-pane="web"]');
-  if (pane) pane.closest("[data-views]").querySelector('.seg [data-view="web"]').click();
+  if (pane) { pane.closest("[data-views]").querySelector('.seg [data-view="web"]').click(); requestAnimationFrame(() => el.scrollIntoView()); }
 })();

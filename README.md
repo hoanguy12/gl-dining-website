@@ -22,14 +22,14 @@ MIS 4013 Web Design · Team: Hannah Park, Jesse Willbanks, Elvis Hoang, Dominic 
 
 ```
 index.html      Home: photo slideshow, quick info, story, food/drink, happy hour, visit, newsletter
-menu.html       Food / Drinks tabs with happy hour banner; printed menu + web menu toggle
+menu.html       Food, then Drinks on one page; happy hour banner; printed menu + web menu toggle
 specials.html   Happy hour & game day
 story.html      History timeline, Esquire recognition, photo gallery with lightbox
 visit.html      Hours, Google Map, contact form, FAQ (reservations, patio, parking)
 careers.html    Positions + "Apply" buttons that open the employment application (Google Form)
 404.html        Not-found page (GitHub Pages serves it automatically)
 css/styles.css  All custom styles (design tokens at the top)
-js/main.js      Open-now status, slideshow, tabs, dialogs, lightbox, form validation
+js/main.js      Open-now status, slideshow, menu section bar, dialogs, lightbox, form validation
 js/hours.js     Opening hours for the "Open now" badge; keep in sync with the hours tables
 images/         Web-ready photos, logo, printed menus and icons used by the pages
 assets/photos/  Original client photos, logo and printed menus uploaded by the team
@@ -51,8 +51,8 @@ To publish a change: **Git → Pull**, edit, then **Git Changes → Commit All �
 | Navigation | Desktop top nav; at ≤1023px the ☰ button opens a drawer (Esc or × closes it) |
 | Mobile action bar | ≤767px: sticky Call · Directions · Hours (opens a sheet) · Menu |
 | Open-now badge | Utility bar, home quick info, Visit page. Uses Norman (Central) time and handles hours past midnight |
-| Slideshow | Home hero auto-advances every 6s; pause/play button and dots; pauses on hover or focus; starts paused if the user prefers reduced motion |
-| Menu | Food / Drinks tabs (click or arrow keys); "Printed menu / Web menu" toggle; `menu.html#drinks` opens Drinks |
+| Slideshow | Home hero auto-advances every 6s; dots jump to a photo; holds while a keyboard user is inside the hero; stays still if the user prefers reduced motion |
+| Menu | Food and Drinks stacked on one page; the Food / Drinks bar jumps between them and highlights the one in view; one "Printed menu / Web menu" toggle switches both; `menu.html#drinks` scrolls to Drinks |
 | Forms | Submit empty → error summary with jump links to each field. Contact: "Large party" shows date and group-size fields |
 | Careers | Every "Apply" button opens the employment application (Google Form) in a new tab |
 | Gallery | Our Story → click a photo; ← / → move between photos, Esc closes |
