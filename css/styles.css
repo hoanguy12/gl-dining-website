@@ -153,6 +153,9 @@ a{ color:inherit; }
 .utility a:hover{ color:#fff; text-decoration:underline; text-underline-offset:3px; }
 .utility .ic{ width:15px; height:15px; color:var(--brass-light); }
 .utility b{ color:#fff; font-weight:600; }
+/* The green Call button shows the number on wide screens, so only show it here when the button is shortened */
+.utility .util-phone{ display:none; }
+@media (max-width: 1100px){ .utility .util-phone{ display:inline-flex; } }
 
 .hdr{ position:sticky; top:0; z-index:50; background:rgba(250,247,241,.97); backdrop-filter:saturate(1.2) blur(6px); border-bottom:1px solid var(--line);
   transition:box-shadow .2s ease; }
