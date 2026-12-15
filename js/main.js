@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ICON = {
-    
+    pause: '<path d="M9 6v12M15 6v12"/>', play: '<path d="M8 5.5l10 6.5-10 6.5z"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
     info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.01"/>'
   };
@@ -71,24 +71,26 @@
   }
   paintStatus(); setInterval(paintStatus, 60000);
 
-  /* ---------- Hero slideshow (continuous) ---------- */
+  /* ---------- Hero slideshow (continuous, small pause button) ---------- */
   const ss = $("[data-slideshow]");
   if (ss) {
-    const slides = $$(".slide", ss), dots = $$("[data-ss-go]");
-    let i = 0, timer = null, hold = false;
+    const slides = $$(".slide", ss), dots = $$("[data-ss-go]"), toggle = $("[data-ss-toggle]");
+    let i = 0, timer = null, hold = false, paused = reduceMotion;
     const go = (n) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle("is-active", k === i); s.setAttribute("aria-hidden", k !== i); });
       dots.forEach((d, k) => d.setAttribute("aria-current", k === i));
     };
     const tick = () => { if (!hold && !document.hidden) go(i + 1); };
-    const run = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(tick, 6000); };
+    const run = () => { clearInterval(timer); if (!paused) timer = setInterval(tick, 6000); };
+    const paintToggle = () => { toggle.innerHTML = ic(paused ? "play" : "pause"); toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow"); };
+    toggle.addEventListener("click", () => { paused = !paused; paintToggle(); run(); });
     dots.forEach((d) => d.addEventListener("click", () => { go(+d.dataset.ssGo); run(); }));
     // Hold only while a keyboard user is inside the hero (not on mouse hover or after a click)
     const hero = ss.closest(".hero");
     hero.addEventListener("focusin", (e) => (hold = e.target.matches(":focus-visible")));
     hero.addEventListener("focusout", () => (hold = false));
-    run();
+    paintToggle(); run();
   }
 
   /* ---------- Menu: Food / Drinks bar highlights the section in view ---------- */

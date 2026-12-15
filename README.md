@@ -51,7 +51,7 @@ To publish a change: **Git → Pull**, edit, then **Git Changes → Commit All �
 | Navigation | Desktop top nav; at ≤1023px the ☰ button opens a drawer (Esc or × closes it) |
 | Mobile action bar | ≤767px: sticky Call · Directions · Hours (opens a sheet) · Menu |
 | Open-now badge | Utility bar, home quick info, Visit page. Uses Norman (Central) time and handles hours past midnight |
-| Slideshow | Home hero auto-advances every 6s; dots jump to a photo; holds while a keyboard user is inside the hero; stays still if the user prefers reduced motion |
+| Slideshow | Home hero auto-advances every 6s; small pause/play button and dots; holds while a keyboard user is inside the hero; stays still if the user prefers reduced motion |
 | Menu | Food and Drinks stacked on one page; the Food / Drinks bar jumps between them and highlights the one in view; one "Printed menu / Web menu" toggle switches both; `menu.html#drinks` scrolls to Drinks |
 | Forms | Submit empty → error summary with jump links to each field. Contact: "Large party" shows date and group-size fields |
 | Careers | Every "Apply" button opens the employment application (Google Form) in a new tab |

@@ -248,6 +248,9 @@ dialog::backdrop{ background:rgba(15,16,20,.55); }
 .hero .lede{ color:rgba(255,255,255,.92); }
 .hero-note{ font-family:var(--font-display); font-style:italic; color:var(--cream); font-size:17px; }
 .ss-ctrl{ position:absolute; right:32px; bottom:28px; z-index:3; display:flex; align-items:center; gap:2px; }
+.ss-btn{ width:28px; height:28px; border-radius:50%; border:1px solid rgba(255,255,255,.45); background:rgba(10,12,16,.25); color:rgba(255,255,255,.85); display:grid; place-items:center; cursor:pointer; margin-right:4px; padding:0; }
+.ss-btn:hover{ background:rgba(10,12,16,.5); color:#fff; border-color:rgba(255,255,255,.8); }
+.ss-btn .ic{ width:13px; height:13px; }
 .ss-dot{ width:26px; height:44px; border:0; background:none; cursor:pointer; display:grid; place-items:center; padding:0; }
 .ss-dot::before{ content:""; width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.5); transition:all .2s ease; }
 .ss-dot[aria-current="true"]::before{ background:#fff; width:22px; border-radius:4px; }
